@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Pearl Paints</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --white:#ffffff;--navy:#0b1f3a;--navy-mid:#163563;--navy-light:#1e4a8a;
+  --orange:#e67e22;--orange-d:#c96a10;--orange-l:#fef0e4;
+  --grey:#f4f6fa;--text-mute:#7a8fa8;--border:#e2e8f0;
+  --green:#25D366;--easypaisa:#6abf4b;--jazzcash:#cc2229;
+  --shadow-sm:0 2px 8px rgba(11,31,58,0.08);
+  --shadow-md:0 8px 30px rgba(11,31,58,0.13);
+  --shadow-lg:0 20px 60px rgba(11,31,58,0.18);
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--white);color:var(--navy);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--orange);border-radius:2px}
+.page{display:none;animation:fadeUp 0.35s ease}.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+nav{position:sticky;top:0;z-index:900;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:58px;box-shadow:0 3px 20px rgba(0,0,0,0.25)}
+.nav-logo{display:flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none}
+.nav-logo-icon{width:34px;height:34px;background:var(--orange);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.nav-logo-text{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--white)}
+.nav-logo-text span{color:var(--orange)}
+.nav-links{display:flex;gap:2px;list-style:none}
+.nav-links button{background:none;border:none;color:rgba(255,255,255,0.7);font-family:'Poppins',sans-serif;font-size:0.78rem;font-weight:500;padding:7px 10px;border-radius:18px;cursor:pointer;transition:background 0.2s,color 0.2s}
+.nav-links button:hover,.nav-links button.active{background:rgba(230,126,34,0.18);color:var(--orange)}
+
+.hero{min-height:calc(100vh - 58px);background:var(--navy);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(230,126,34,0.14) 0%,transparent 70%);top:-150px;right:-150px;pointer-events:none}
+.drip-bar{position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--orange) 0%,#f39c12 50%,var(--orange) 100%)}
+.hero-inner{position:relative;z-index:2;text-align:center;padding:32px 20px;max-width:540px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(230,126,34,0.15);border:1px solid rgba(230,126,34,0.4);color:var(--orange);font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:5px 14px;border-radius:30px;margin-bottom:22px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,8vw,3.4rem);font-weight:900;color:var(--white);line-height:1.15;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero-sub{font-size:0.95rem;color:rgba(255,255,255,0.6);margin-bottom:36px;line-height:1.7}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:50px;font-family:'Poppins',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;border:none;transition:transform 0.18s,box-shadow 0.18s;text-decoration:none}
+.btn:active{transform:scale(0.97)}
+.btn-orange{background:var(--orange);color:var(--white);box-shadow:0 4px 18px rgba(230,126,34,0.4)}
+.btn-orange:hover{background:var(--orange-d)}
+.btn-ghost{background:rgba(255,255,255,0.1);color:var(--white);border:1.5px solid rgba(255,255,255,0.3)}
+.btn-ghost:hover{background:rgba(255,255,255,0.16)}
+.btn-navy{background:var(--navy);color:var(--white)}
+.btn-wa{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;background:var(--green);color:white;border-radius:50px;font-family:'Poppins',sans-serif;font-size:0.88rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:transform 0.18s;box-shadow:0 4px 16px rgba(37,211,102,0.3)}
+.btn-wa:active{transform:scale(0.97)}
+.btn-ep{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;background:var(--easypaisa);color:white;border-radius:50px;font-family:'Poppins',sans-serif;font-size:0.88rem;font-weight:600;border:none;cursor:pointer;transition:transform 0.18s;box-shadow:0 4px 16px rgba(106,191,75,0.3);text-decoration:none}
+.btn-ep:active{transform:scale(0.97)}
+.full-btn{width:100%;justify-content:center}
+
+.trust-strip{background:var(--orange);padding:12px 16px;display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:6px;color:white;font-size:0.78rem;font-weight:500}
+
+.page-wrap{max-width:900px;margin:0 auto;padding:44px 16px}
+.sec-header{text-align:center;margin-bottom:36px}
+.sec-tag{display:inline-block;background:var(--orange-l);color:var(--orange);font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:10px}
+.sec-header h2{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,5vw,2.2rem);font-weight:700;color:var(--navy);margin-bottom:8px}
+.sec-bar{width:44px;height:4px;background:var(--orange);border-radius:3px;margin:12px auto 0}
+.sec-header p{color:var(--text-mute);font-size:0.9rem;margin-top:10px}
+
+.page-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);padding:44px 16px 36px;text-align:center;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(230,126,34,0.1) 0%,transparent 70%);top:-80px;right:-80px;pointer-events:none}
+.page-hero-tag{display:inline-block;background:rgba(230,126,34,0.2);border:1px solid rgba(230,126,34,0.4);color:var(--orange);font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:12px}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,6vw,2.4rem);font-weight:700;color:var(--white);margin-bottom:8px}
+.page-hero h1 span{color:var(--orange)}
+.page-hero p{color:rgba(255,255,255,0.6);font-size:0.9rem;max-width:420px;margin:0 auto}
+
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow-sm);transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--orange)}
+.card:hover::before{transform:scaleX(1)}
+.card-icon{font-size:2rem;margin-bottom:12px;display:block}
+.card-badge{display:inline-block;background:var(--orange-l);color:var(--orange);font-size:0.65rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;margin-bottom:8px}
+.card-badge-blue{background:#eaf0fb;color:var(--navy-mid)}
+.card h3{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--navy);margin-bottom:7px}
+.card p{font-size:0.84rem;color:var(--text-mute);line-height:1.65;margin-bottom:16px}
+.card ul{list-style:none;margin-bottom:18px}
+.card ul li{font-size:0.82rem;color:#5a6e88;padding:3px 0;display:flex;align-items:flex-start;gap:7px}
+.card ul li::before{content:'✓';color:var(--orange);font-weight:700;flex-shrink:0;margin-top:1px}
+.popular-badge{position:absolute;top:-1px;right:18px;background:var(--orange);color:white;font-size:0.65rem;font-weight:700;padding:4px 12px 5px;border-radius:0 0 9px 9px;letter-spacing:0.05em}
+
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
+.cat-tab{padding:9px 18px;border-radius:30px;border:1.5px solid var(--border);background:var(--white);color:var(--navy);font-family:'Poppins',sans-serif;font-size:0.82rem;font-weight:500;cursor:pointer;transition:background 0.2s,border-color 0.2s,color 0.2s}
+.cat-tab:hover,.cat-tab.active{background:var(--orange);border-color:var(--orange);color:white}
+
+.shades-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:11px}
+.shade-card{border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm);cursor:pointer;transition:transform 0.2s,box-shadow 0.2s}
+.shade-card:hover,.shade-card:active{transform:scale(1.06);box-shadow:var(--shadow-md)}
+.shade-color{height:66px;width:100%}
+.shade-name{background:var(--white);font-size:0.66rem;font-weight:600;color:var(--navy);padding:6px 5px;text-align:center;border:1px solid var(--border);border-top:none;line-height:1.3}
+
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.info-box{background:var(--grey);border-radius:var(--radius);padding:20px 18px;border-left:4px solid var(--orange)}
+.info-box h4{font-size:0.92rem;font-weight:600;color:var(--navy);margin-bottom:8px}
+.info-box p{font-size:0.83rem;color:#5a6e88}
+.info-box ul{list-style:none;margin-top:6px}
+.info-box ul li{font-size:0.82rem;color:#5a6e88;padding:3px 0 3px 14px;position:relative}
+.info-box ul li::before{content:'•';position:absolute;left:0;color:var(--orange);font-weight:700}
+
+.cta-banner{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);border-radius:18px;padding:40px 24px;text-align:center;margin:0 0 20px;position:relative;overflow:hidden}
+.cta-banner::before{content:'';position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(230,126,34,0.15) 0%,transparent 70%);top:-60px;right:-60px;pointer-events:none}
+.cta-banner h2{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,5vw,1.8rem);color:var(--white);margin-bottom:8px}
+.cta-banner p{color:rgba(255,255,255,0.6);margin-bottom:22px;font-size:0.9rem}
+.cta-btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+.features-strip{background:var(--grey);padding:40px 16px}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;max-width:800px;margin:0 auto;text-align:center}
+.feature-item{padding:10px}
+.feature-icon{font-size:1.7rem;margin-bottom:10px;display:block}
+.feature-item h4{font-size:0.88rem;font-weight:600;color:var(--navy);margin-bottom:4px}
+.feature-item p{font-size:0.77rem;color:var(--text-mute)}
+
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;text-align:center}
+.step-card{padding:22px 16px;background:var(--white);border-radius:var(--radius);border:1.5px solid var(--border)}
+.step-num{width:40px;height:40px;background:var(--orange);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;margin:0 auto 12px}
+.step-card h4{font-size:0.88rem;font-weight:600;margin-bottom:5px}
+.step-card p{font-size:0.78rem;color:var(--text-mute)}
+
+.divider{height:1px;background:var(--border);margin:40px 0}
+.back-row{text-align:center;padding:0 16px 36px}
+.back-btn{background:none;border:1.5px solid var(--border);color:var(--navy);font-family:'Poppins',sans-serif;font-size:0.85rem;font-weight:500;padding:9px 20px;border-radius:30px;cursor:pointer;transition:background 0.2s,border-color 0.2s;display:inline-flex;align-items:center;gap:7px}
+.back-btn:hover{background:var(--orange-l);border-color:var(--orange);color:var(--orange)}
+.tag-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;justify-content:center}
+.tag-pill{background:var(--grey);color:var(--navy);font-size:0.67rem;font-weight:600;padding:3px 9px;border-radius:20px}
+footer{background:var(--navy);color:rgba(255,255,255,0.5);text-align:center;padding:22px 16px;font-size:0.8rem}
+footer strong{color:var(--orange)}
+.phone-num{font-size:0.76rem;color:var(--text-mute);margin-top:7px}
+
+/* ═══════ SHADE DETAIL MODAL (full-screen bottom sheet) ═══════ */
+.shade-modal-overlay{display:none;position:fixed;inset:0;background:rgba(11,31,58,0.72);backdrop-filter:blur(3px);z-index:9999;align-items:flex-end;justify-content:center}
+.shade-modal-overlay.open{display:flex}
+.shade-modal{background:var(--white);width:100%;max-width:540px;border-radius:22px 22px 0 0;max-height:94vh;overflow-y:auto;animation:slideUp 0.32s cubic-bezier(0.34,1.3,0.64,1);padding-bottom:env(safe-area-inset-bottom,20px)}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.shade-modal-handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:12px auto 4px}
+.shade-color-strip{width:100%;height:130px;flex-shrink:0}
+.shade-modal-body{padding:20px 20px 8px}
+.shade-title{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;color:var(--navy);margin-bottom:3px}
+.shade-hex{font-size:0.77rem;color:var(--text-mute);margin-bottom:18px;font-family:monospace;letter-spacing:0.05em}
+
+.order-instructions{background:var(--grey);border-radius:12px;padding:18px 16px;margin-bottom:20px;border-left:4px solid var(--orange)}
+.order-lang{margin-bottom:14px}
+.order-lang:last-child{margin-bottom:0}
+.order-lang-label{font-size:0.64rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+.order-lang-text{font-size:0.86rem;color:var(--navy);line-height:1.7}
+.order-lang-text strong{color:var(--orange)}
+.order-urdu{direction:rtl;text-align:right;font-size:0.9rem;line-height:2;color:var(--navy)}
+.order-urdu strong{color:var(--orange)}
+.lang-divider{height:1px;background:var(--border);margin:12px 0}
+
+.modal-section-label{font-size:0.64rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-mute);margin-bottom:10px}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.pay-card{border-radius:10px;padding:14px 10px;text-align:center;cursor:pointer;transition:transform 0.15s;border:1.5px solid transparent;text-decoration:none;display:block}
+.pay-card:active{transform:scale(0.97)}
+.pay-card.ep{background:#f0faea;border-color:var(--easypaisa)}
+.pay-card.jc{background:#fdf0f0;border-color:var(--jazzcash)}
+.pay-icon{font-size:1.5rem;margin-bottom:5px}
+.pay-name{font-size:0.78rem;font-weight:700;margin-bottom:2px}
+.pay-card.ep .pay-name{color:var(--easypaisa)}
+.pay-card.jc .pay-name{color:var(--jazzcash)}
+.pay-num{font-size:0.84rem;font-weight:600;color:var(--navy)}
+.pay-hint{font-size:0.68rem;color:var(--text-mute);margin-top:3px}
+
+.shade-modal-actions{display:flex;flex-direction:column;gap:9px;padding:0 0 10px}
+.modal-wa-btn{display:flex;align-items:center;justify-content:center;gap:9px;padding:15px;background:var(--green);color:white;border-radius:50px;font-family:'Poppins',sans-serif;font-size:0.9rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(37,211,102,0.3);transition:transform 0.18s}
+.modal-wa-btn:active{transform:scale(0.97)}
+.modal-dismiss{background:none;border:1.5px solid var(--border);color:var(--text-mute);font-family:'Poppins',sans-serif;font-size:0.84rem;font-weight:500;padding:12px;border-radius:50px;cursor:pointer;transition:border-color 0.2s,color 0.2s;width:100%}
+.modal-dismiss:hover{border-color:var(--navy);color:var(--navy)}
+
+/* ═══════ GENERIC MODAL ═══════ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(11,31,58,0.72);backdrop-filter:blur(3px);z-index:9998;align-items:flex-end;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);width:100%;max-width:540px;border-radius:22px 22px 0 0;max-height:88vh;overflow-y:auto;animation:slideUp 0.32s cubic-bezier(0.34,1.3,0.64,1);padding-bottom:env(safe-area-inset-bottom,16px)}
+.modal-handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:12px auto 0}
+.modal-header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);padding:22px 20px 18px;position:relative}
+.modal-close{position:absolute;top:14px;right:14px;width:32px;height:32px;background:rgba(255,255,255,0.15);border:none;color:white;border-radius:50%;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.modal-tag{display:inline-block;background:rgba(230,126,34,0.25);border:1px solid rgba(230,126,34,0.5);color:var(--orange);font-size:0.64rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:8px}
+.modal-header h2{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--white);margin-bottom:5px}
+.modal-header h2 span{color:var(--orange)}
+.modal-header p{color:rgba(255,255,255,0.6);font-size:0.84rem}
+.modal-body{padding:22px 20px}
+.modal-confirm-row{background:var(--grey);border-radius:10px;padding:14px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.modal-confirm-icon{font-size:1.7rem;flex-shrink:0}
+.modal-confirm-text h4{font-size:0.9rem;font-weight:600;color:var(--navy);margin-bottom:2px}
+.modal-confirm-text p{font-size:0.78rem;color:var(--text-mute)}
+.modal-actions{display:flex;flex-direction:column;gap:9px}
+.modal-dismiss-sm{background:none;border:1.5px solid var(--border);color:var(--text-mute);font-family:'Poppins',sans-serif;font-size:0.84rem;font-weight:500;padding:12px;border-radius:50px;cursor:pointer;width:100%}
+
+@media(max-width:480px){
+  .hero h1{font-size:2.2rem}
+  .hero-cta{flex-direction:column;align-items:center}
+  .btn{width:100%;max-width:280px;justify-content:center}
+  .cta-btn-row{flex-direction:column;align-items:center}
+  .page-wrap{padding:36px 14px}
+  .shades-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:9px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-icon">🎨</div>
+    <div class="nav-logo-text">Pearl <span>Paints</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><button id="nav-home" onclick="showPage('home')" class="active">Home</button></li>
+    <li><button id="nav-purchase" onclick="showPage('purchase')">Buy Paint</button></li>
+    <li><button id="nav-hire" onclick="showPage('hire')">Hire Painter</button></li>
+  </ul>
+</nav>
+
+
+<!-- ════════ HOME ════════ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="drip-bar"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">✦ Pakistan's Trusted Paint Service</div>
+      <h1>Welcome to<br><em>Pearl Paints</em></h1>
+      <p class="hero-sub">Premium paint brands &amp; professional painters — transform your space today.</p>
+      <div class="hero-cta">
+        <button class="btn btn-orange" onclick="showPage('purchase')">🛒 Buy Paint</button>
+        <button class="btn btn-ghost" onclick="showPage('hire')">👷 Hire Painter</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="trust-item">⚡ Fast Delivery</div>
+    <div class="trust-item">💎 Premium Quality</div>
+    <div class="trust-item">💰 Best Prices</div>
+    <div class="trust-item">📲 WhatsApp Order</div>
+  </div>
+
+  <div class="page-wrap">
+    <div class="sec-header">
+      <span class="sec-tag">Our Services</span>
+      <h2>What We Offer</h2>
+      <div class="sec-bar"></div>
+      <p>Premium paints delivered to your door &amp; expert painters at your service</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card" style="cursor:pointer;border-color:var(--orange)" onclick="showPage('purchase')">
+        <div class="popular-badge">⭐ Most Ordered</div>
+        <span class="card-icon">🪣</span>
+        <div class="card-badge">Top Brands Available</div>
+        <h3>Purchase Paint</h3>
+        <p>22+ shades across premium brands. Order via WhatsApp &amp; pay easily with EasyPaisa or JazzCash.</p>
+        <ul>
+          <li>Nippon Paint — International Premium</li>
+          <li>Sparco Paint — Popular Choice</li>
+          <li>Local Paint — Budget Friendly</li>
+          <li>Interior, Exterior &amp; Weatherproof</li>
+        </ul>
+        <button class="btn btn-orange full-btn">Browse All Shades →</button>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="showPage('hire')">
+        <span class="card-icon">👷</span>
+        <div class="card-badge">For Homes &amp; Offices</div>
+        <h3>Hire a Painter</h3>
+        <p>Small touch-ups to full renovations — trained, verified painters for every project size.</p>
+        <ul>
+          <li>Small, Standard &amp; Large Packages</li>
+          <li>Trained &amp; verified workers</li>
+          <li>On-time project completion</li>
+          <li>WhatsApp booking</li>
+        </ul>
+        <button class="btn btn-navy full-btn">View Packages →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-strip">
+    <div class="sec-header" style="margin-bottom:28px">
+      <span class="sec-tag">Why Choose Us</span>
+      <h2>The Pearl Paints Difference</h2>
+      <div class="sec-bar"></div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item"><span class="feature-icon">⚡</span><h4>Fast Completion</h4><p>On time, every time.</p></div>
+      <div class="feature-item"><span class="feature-icon">💎</span><h4>Premium Finish</h4><p>Top tools &amp; top paints.</p></div>
+      <div class="feature-item"><span class="feature-icon">🤝</span><h4>Trusted Workers</h4><p>Vetted &amp; professional.</p></div>
+      <div class="feature-item"><span class="feature-icon">💰</span><h4>Fair Pricing</h4><p>No hidden charges.</p></div>
+    </div>
+  </div>
+
+  <div style="padding:40px 16px 0;max-width:900px;margin:0 auto">
+    <div class="cta-banner">
+      <h2>Ready to Order?</h2>
+      <p>Chat on WhatsApp for a free quote — we reply fast!</p>
+      <div class="cta-btn-row">
+        <a class="btn-wa" href="https://wa.me/923275782680" target="_blank">💬 WhatsApp 03275782680</a>
+        <button class="btn-ep" onclick="openPaymentModal()">💳 EasyPaisa / JazzCash</button>
+      </div>
+    </div>
+  </div>
+  <footer><p>© 2026 <strong>Pearl Paints</strong> — All Rights Reserved. Professional Paint Services Across Pakistan.</p></footer>
+</div>
+
+
+<!-- ════════ PURCHASE PAINT ════════ -->
+<div id="page-purchase" class="page">
+  <div class="page-hero">
+    <div class="page-hero-tag">Premium Paint Brands</div>
+    <h1>Purchase <span>Paint</span></h1>
+    <p>Select a brand to browse all shades — order instantly via WhatsApp</p>
+  </div>
+
+  <div class="page-wrap">
+    <div class="sec-header">
+      <span class="sec-tag">Choose a Brand</span>
+      <h2>Available Paint Brands</h2>
+      <div class="sec-bar"></div>
+      <p>Tap any brand to explore all shades &amp; finishes</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card" style="cursor:pointer;border-color:var(--orange)" onclick="showBrandShades('nippon')">
+        <div class="popular-badge">🏅 Premium</div>
+        <span class="card-icon">🏅</span>
+        <div class="card-badge">International Quality</div>
+        <h3>Nippon Paint</h3>
+        <p>World-class paint — superior coverage, UV protection &amp; 5–8 year durability.</p>
+        <div class="tag-row">
+          <span class="tag-pill">Interior</span><span class="tag-pill">Exterior</span><span class="tag-pill">Weatherproof</span>
+        </div>
+        <button class="btn btn-orange full-btn">View All Shades →</button>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="showBrandShades('sparco')">
+        <span class="card-icon">⭐</span>
+        <div class="card-badge">Popular Choice</div>
+        <h3>Sparco Paint</h3>
+        <p>Consistent, high-quality paint for homes &amp; commercial spaces at competitive prices.</p>
+        <div class="tag-row">
+          <span class="tag-pill">Interior</span><span class="tag-pill">Emulsion</span><span class="tag-pill">Matt Finish</span>
+        </div>
+        <button class="btn btn-orange full-btn">View All Shades →</button>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="showBrandShades('local')">
+        <span class="card-icon">🛖</span>
+        <div class="card-badge">Budget Friendly</div>
+        <h3>Local Paint</h3>
+        <p>Reliable &amp; affordable local paints. Great for rentals, quick jobs &amp; budget renovations.</p>
+        <div class="tag-row">
+          <span class="tag-pill">Budget</span><span class="tag-pill">Interior</span><span class="tag-pill">All Colours</span>
+        </div>
+        <button class="btn btn-orange full-btn">View All Shades →</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="cta-banner">
+      <h2>Need Help Choosing?</h2>
+      <p>Our experts will recommend the perfect paint for your project &amp; budget</p>
+      <div class="cta-btn-row">
+        <a class="btn-wa" href="https://wa.me/923275782680" target="_blank">💬 Ask on WhatsApp</a>
+        <button class="btn-ep" onclick="openPaymentModal()">💳 Payment Options</button>
+      </div>
+    </div>
+  </div>
+  <div class="back-row"><button class="back-btn" onclick="showPage('home')">← Back to Home</button></div>
+  <footer><p>© 2026 <strong>Pearl Paints</strong> — All Rights Reserved.</p></footer>
+</div>
+
+
+<!-- ════════ SHADES BROWSER ════════ -->
+<div id="page-shades" class="page">
+  <div class="page-hero">
+    <div class="page-hero-tag" id="shades-brand-tag">Paint Shades</div>
+    <h1 id="shades-brand-title">Our <span>Colour Collection</span></h1>
+    <p id="shades-brand-sub">Tap any shade to see details &amp; place your order</p>
+  </div>
+
+  <div class="page-wrap">
+    <div class="sec-header">
+      <span class="sec-tag">Filter by Finish</span>
+      <h2>Choose Your Shade</h2>
+      <div class="sec-bar"></div>
+      <p>Filter by finish type, then tap any colour to order</p>
+    </div>
+
+    <div class="cat-tabs">
+      <button class="cat-tab active" onclick="filterShades('all',this)">All Shades</button>
+      <button class="cat-tab" onclick="filterShades('interior',this)">Interior</button>
+      <button class="cat-tab" onclick="filterShades('exterior',this)">Exterior</button>
+      <button class="cat-tab" onclick="filterShades('weatherproof',this)">Weatherproof</button>
+      <button class="cat-tab" onclick="filterShades('texture',this)">Texture</button>
+    </div>
+
+    <div class="shades-grid" id="shades-grid"></div>
+
+    <p style="text-align:center;margin-top:14px;font-size:0.78rem;color:var(--text-mute)">
+      💡 Custom shades available — tap any colour &amp; request a mix via WhatsApp
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="sec-header">
+      <span class="sec-tag">Product Info</span>
+      <h2>Services &amp; Finishes</h2>
+      <div class="sec-bar"></div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <h4>🌧️ Weatherproof / Exterior</h4>
+        <p>Protects walls from:</p>
+        <ul><li>Heavy rain &amp; moisture</li><li>Extreme heat &amp; UV fading</li><li>Fungus, mold &amp; algae</li><li>Dust &amp; pollution stains</li></ul>
+        <p style="margin-top:8px"><strong>Durability:</strong> 5–8 years</p>
+      </div>
+      <div class="info-box">
+        <h4>🧱 Wall Putty</h4>
+        <p>Applied before painting:</p>
+        <ul><li>Fills cracks &amp; rough spots</li><li>Flawless smooth surface</li><li>Improves paint adhesion</li><li>Reduces total paint usage</li></ul>
+        <p style="margin-top:8px"><strong>Best for:</strong> New walls &amp; renovations</p>
+      </div>
+      <div class="info-box">
+        <h4>✨ Finish Types</h4>
+        <ul>
+          <li><strong>Matt:</strong> No shine — ideal for bedrooms</li>
+          <li><strong>Satin:</strong> Slight sheen — easy to clean</li>
+          <li><strong>Gloss:</strong> High shine — doors &amp; trim</li>
+          <li><strong>Texture:</strong> Decorative 3D effects</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h4>📋 Application Tips</h4>
+        <ul>
+          <li>Apply 2 coats for best coverage</li>
+          <li>Let first coat dry 4–6 hours</li>
+          <li>Use primer on bare walls</li>
+          <li>Apply putty before new walls</li>
+          <li>Weather paint needs 24hr to dry</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="cta-banner">
+      <h2>Ready to Order?</h2>
+      <p>Place your order via WhatsApp — we deliver fast!</p>
+      <div class="cta-btn-row">
+        <a class="btn-wa" href="https://wa.me/923275782680" target="_blank">💬 Order on WhatsApp</a>
+        <button class="btn-ep" onclick="openPaymentModal()">💳 Payment Options</button>
+      </div>
+    </div>
+  </div>
+  <div class="back-row"><button class="back-btn" onclick="showPage('purchase')">← Back to Brands</button></div>
+  <footer><p>© 2026 <strong>Pearl Paints</strong> — All Rights Reserved.</p></footer>
+</div>
+
+
+<!-- ════════ HIRE A PAINTER ════════ -->
+<div id="page-hire" class="page">
+  <div class="page-hero">
+    <div class="page-hero-tag">Professional Painters</div>
+    <h1>Hire a <span>Painter</span></h1>
+    <p>Choose the package that fits your project — all painters are trained &amp; verified.</p>
+  </div>
+
+  <div class="page-wrap">
+    <div class="sec-header">
+      <span class="sec-tag">Our Packages</span>
+      <h2>Painting Packages</h2>
+      <div class="sec-bar"></div>
+      <p>Select &amp; book via WhatsApp instantly</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-icon">⚡</span>
+        <div class="card-badge">Quick Jobs</div>
+        <h3>Small Projects</h3>
+        <p>Single rooms, bathrooms or quick touch-up work.</p>
+        <ul><li>1 skilled painter</li><li>1–2 rooms / small area</li><li>Done in 1–2 days</li><li>Basic tools included</li></ul>
+        <button class="btn-wa full-btn" onclick="openPackageModal('Small Project','⚡','1 painter, 1–2 rooms, done in 1–2 days')">💬 Book This Package</button>
+        <p class="phone-num">📞 03275782680</p>
+      </div>
+      <div class="card" style="border-color:var(--orange)">
+        <div class="popular-badge">⭐ Most Popular</div>
+        <span class="card-icon">🏠</span>
+        <div class="card-badge">Best Value</div>
+        <h3>Standard Projects</h3>
+        <p>Full apartments or medium homes needing professional work.</p>
+        <ul><li>2–3 professional painters</li><li>Full apartment / small home</li><li>Completed in 3–5 days</li><li>Putty + paint available</li></ul>
+        <button class="btn-wa full-btn" onclick="openPackageModal('Standard Project','🏠','2–3 painters, full apartment/home, 3–5 days')">💬 Book This Package</button>
+        <p class="phone-num">📞 03275782680</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🏗️</span>
+        <div class="card-badge">Premium Service</div>
+        <h3>Large Projects</h3>
+        <p>Large homes, commercial buildings or offices.</p>
+        <ul><li>4–6 workers trained team</li><li>Large homes, plazas &amp; offices</li><li>Dedicated supervisor on-site</li><li>Premium paint &amp; putty</li></ul>
+        <button class="btn-wa full-btn" onclick="openPackageModal('Large Project','🏗️','4–6 workers, large homes/offices, dedicated supervisor')">💬 Book This Package</button>
+        <p class="phone-num">📞 03275782680</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">👑</span>
+        <div class="card-badge card-badge-blue">Elite Tier</div>
+        <h3>Expert Painter</h3>
+        <p>Luxury apartments and designer interiors.</p>
+        <ul><li>Master craftsmen</li><li>Designer-level finish</li><li>Texture, polish &amp; detailing</li><li>Full quality guarantee</li></ul>
+        <button class="btn-wa full-btn" onclick="openPackageModal('Expert Painter','👑','Master craftsmen, designer finish, texture &amp; polish')">💬 Book This Package</button>
+        <p class="phone-num">📞 03275782680</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sec-header">
+      <span class="sec-tag">Simple Process</span>
+      <h2>How It Works</h2>
+      <div class="sec-bar"></div>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">1</div><h4>Choose Package</h4><p>Pick the right package.</p></div>
+      <div class="step-card"><div class="step-num">2</div><h4>WhatsApp Us</h4><p>Get a free quote fast.</p></div>
+      <div class="step-card"><div class="step-num">3</div><h4>We Arrive</h4><p>On time. Quality results.</p></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="cta-banner">
+      <h2>Book a Painter</h2>
+      <p>Fast, easy, reliable — book today and we arrive on schedule</p>
+      <div class="cta-btn-row">
+        <a class="btn-wa" href="https://wa.me/923275782680" target="_blank">💬 Contact on WhatsApp</a>
+        <button class="btn-ep" onclick="openPaymentModal()">💳 Payment Options</button>
+      </div>
+    </div>
+  </div>
+  <div class="back-row"><button class="back-btn" onclick="showPage('home')">← Back to Home</button></div>
+  <footer><p>© 2026 <strong>Pearl Paints</strong> — All Rights Reserved.</p></footer>
+</div>
+
+
+<!-- ════════ SHADE DETAIL MODAL ════════ -->
+<div id="shade-detail-modal" class="shade-modal-overlay" onclick="closeBgShade(event)">
+  <div class="shade-modal">
+    <div class="shade-modal-handle"></div>
+    <div id="shade-color-strip" class="shade-color-strip"></div>
+    <div class="shade-modal-body">
+      <div class="shade-title" id="shade-detail-name">Crimson Red</div>
+      <div class="shade-hex" id="shade-detail-hex">#e74c3c</div>
+
+      <div class="order-instructions">
+
+        <div class="order-lang">
+          <div class="order-lang-label">🇵🇰 اردو</div>
+          <div class="order-urdu" id="urdu-text">
+            اس رنگ کو آرڈر کرنے کے لیے، <strong>Rs. 30</strong> بطور ٹوکن فیس
+            <strong>0341-6641173</strong> پر EasyPaisa یا JazzCash سے بھیجیں۔
+            پھر پیمنٹ کا اسکرین شاٹ نیچے دیے گئے WhatsApp نمبر پر بھیجیں —
+            ہم فوری آپ کا آرڈر کنفرم کریں گے۔
+          </div>
+        </div>
+
+        <div class="lang-divider"></div>
+
+        <div class="order-lang">
+          <div class="order-lang-label">🇬🇧 English</div>
+          <div class="order-lang-text">
+            To order this shade, send <strong>Rs. 30</strong> as a token fee to
+            <strong>0341-6641173</strong> via EasyPaisa or JazzCash.
+            Then send the payment screenshot to us on WhatsApp below —
+            we will confirm your order immediately.
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-section-label">Send Rs. 30 Token Fee To</div>
+      <div class="pay-grid">
+        <a class="pay-card ep" id="ep-deep-link" href="#" onclick="openEasyPaisa(event)">
+          <div class="pay-icon">💚</div>
+          <div class="pay-name">EasyPaisa</div>
+          <div class="pay-num">0341-6641173</div>
+          <div class="pay-hint">Tap to open app</div>
+        </a>
+        <a class="pay-card jc" id="jc-deep-link" href="#" onclick="openJazzCash(event)">
+          <div class="pay-icon">❤️</div>
+          <div class="pay-name">JazzCash</div>
+          <div class="pay-num">0341-6641173</div>
+          <div class="pay-hint">Tap to open app</div>
+        </a>
+      </div>
+
+      <div class="modal-section-label">After Payment — Send Screenshot Here</div>
+      <div class="shade-modal-actions">
+        <a id="shade-wa-btn" class="modal-wa-btn" href="#" target="_blank">💬 Send Screenshot on WhatsApp</a>
+        <button class="modal-dismiss" onclick="closeModal('shade-detail-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ PACKAGE BOOKING MODAL ════════ -->
+<div id="modal-package" class="modal-overlay" onclick="closeBgModal(event,'modal-package')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal('modal-package')">✕</button>
+      <div class="modal-tag">Book a Painter</div>
+      <h2 id="pkg-title">Package <span>Details</span></h2>
+      <p>Review &amp; book via WhatsApp</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-confirm-row">
+        <div class="modal-confirm-icon" id="pkg-icon">🏠</div>
+        <div class="modal-confirm-text">
+          <h4 id="pkg-name">Standard Project</h4>
+          <p id="pkg-desc">2–3 painters, full apartment/home, 3–5 days</p>
+        </div>
+      </div>
+      <div class="modal-section-label">Payment Options</div>
+      <div class="pay-grid">
+        <div class="pay-card ep"><div class="pay-icon">💚</div><div class="pay-name">EasyPaisa</div><div class="pay-num">0341-6641173</div></div>
+        <div class="pay-card jc"><div class="pay-icon">❤️</div><div class="pay-name">JazzCash</div><div class="pay-num">0341-6641173</div></div>
+      </div>
+      <div class="modal-actions">
+        <a id="pkg-wa-btn" class="modal-wa-btn" href="#" target="_blank">💬 Book via WhatsApp</a>
+        <button class="modal-dismiss-sm" onclick="closeModal('modal-package')">Maybe Later</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ PAYMENT INFO MODAL ════════ -->
+<div id="modal-payment" class="modal-overlay" onclick="closeBgModal(event,'modal-payment')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal('modal-payment')">✕</button>
+      <div class="modal-tag">Easy Payment</div>
+      <h2>Pay via <span>Mobile</span></h2>
+      <p>Send payment via EasyPaisa or JazzCash — then WhatsApp us</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section-label">Send Payment To</div>
+      <div class="pay-grid">
+        <a class="pay-card ep" href="#" onclick="openEasyPaisa(event)"><div class="pay-icon">💚</div><div class="pay-name">EasyPaisa</div><div class="pay-num">0341-6641173</div><div class="pay-hint">Tap to open app</div></a>
+        <a class="pay-card jc" href="#" onclick="openJazzCash(event)"><div class="pay-icon">❤️</div><div class="pay-name">JazzCash</div><div class="pay-num">0341-6641173</div><div class="pay-hint">Tap to open app</div></a>
+      </div>
+      <div class="modal-confirm-row" style="background:#fff8f0;border:1px solid #fde3c4;margin-bottom:18px">
+        <div class="modal-confirm-icon">💡</div>
+        <div class="modal-confirm-text">
+          <h4>Send receipt on WhatsApp after payment</h4>
+          <p>We confirm your order as soon as payment is verified.</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a class="modal-wa-btn" href="https://wa.me/923275782680?text=Hello%20Pearl%20Paints!%20I%20have%20made%20payment%20and%20want%20to%20share%20the%20receipt." target="_blank">💬 Send Receipt on WhatsApp</a>
+        <button class="modal-dismiss-sm" onclick="closeModal('modal-payment')">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+const ALL_SHADES=[
+  {name:'Crimson Red',   hex:'#e74c3c', cats:['interior','exterior']},
+  {name:'Sky Blue',      hex:'#3498db', cats:['interior','exterior']},
+  {name:'Fresh Green',   hex:'#2ecc71', cats:['interior']},
+  {name:'Sunshine',      hex:'#f1c40f', cats:['interior','exterior']},
+  {name:'Amber Orange',  hex:'#e67e22', cats:['interior','exterior']},
+  {name:'Lavender',      hex:'#9b59b6', cats:['interior']},
+  {name:'Turquoise',     hex:'#1abc9c', cats:['interior','exterior']},
+  {name:'Ivory Cream',   hex:'#e8d5b7', cats:['interior','weatherproof']},
+  {name:'Silver Grey',   hex:'#95a5a6', cats:['interior','exterior','weatherproof']},
+  {name:'Burnt Sienna',  hex:'#d35400', cats:['exterior','weatherproof']},
+  {name:'Midnight Blue', hex:'#2c3e50', cats:['interior','exterior','weatherproof']},
+  {name:'Peach Sand',    hex:'#f9e4b7', cats:['interior']},
+  {name:'Mint Leaf',     hex:'#a8d8a8', cats:['interior']},
+  {name:'Deep Rose',     hex:'#c0392b', cats:['interior','exterior']},
+  {name:'Pure White',    hex:'#ffffff', cats:['interior','exterior','weatherproof','texture'],border:true},
+  {name:'Charcoal',      hex:'#2d2d2d', cats:['interior','exterior','texture']},
+  {name:'Royal Purple',  hex:'#8e44ad', cats:['interior','texture']},
+  {name:'Warm Linen',    hex:'#f0e6d3', cats:['interior','weatherproof']},
+  {name:'Terracotta',    hex:'#c0713a', cats:['exterior','weatherproof','texture']},
+  {name:'Ocean Teal',    hex:'#16a085', cats:['interior','exterior']},
+  {name:'Rose Gold',     hex:'#e8b4a0', cats:['interior','texture']},
+  {name:'Forest Green',  hex:'#27ae60', cats:['exterior','weatherproof']},
+];
+
+const BRAND_DATA={
+  nippon:{tag:'Nippon Paint',title:'Nippon Paint <span>Shades</span>',sub:'Premium international quality — 5–8 year durability. Tap any shade to order.'},
+  sparco:{tag:'Sparco Paint',title:'Sparco Paint <span>Shades</span>',sub:'Consistent high-quality colours for every space. Tap any shade to order.'},
+  local :{tag:'Local Paint', title:'Local Paint <span>Shades</span>',sub:'Affordable shades for every budget. Tap any shade to order.'}
+};
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));
+  const nb=document.getElementById('nav-'+name);
+  if(nb)nb.classList.add('active');
+  if(name==='shades')document.getElementById('nav-purchase').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showBrandShades(brand){
+  const d=BRAND_DATA[brand];
+  document.getElementById('shades-brand-tag').textContent=d.tag;
+  document.getElementById('shades-brand-title').innerHTML=d.title;
+  document.getElementById('shades-brand-sub').textContent=d.sub;
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.cat-tab')[0].classList.add('active');
+  renderShades('all');
+  showPage('shades');
+}
+
+function renderShades(cat){
+  const grid=document.getElementById('shades-grid');
+  const list=cat==='all'?ALL_SHADES:ALL_SHADES.filter(s=>s.cats.includes(cat));
+  grid.innerHTML=list.map(s=>`
+    <div class="shade-card" onclick="openShadeDetail('${s.name}','${s.hex}')">
+      <div class="shade-color" style="background:${s.hex}${s.border?';border:1px solid #ddd':''}"></div>
+      <div class="shade-name">${s.name}</div>
+    </div>`).join('');
+}
+
+function filterShades(cat,btn){
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderShades(cat);
+}
+
+function openShadeDetail(name,hex){
+  document.getElementById('shade-detail-name').textContent=name;
+  document.getElementById('shade-detail-hex').textContent=hex;
+  document.getElementById('shade-color-strip').style.background=hex;
+  if(hex==='#ffffff')document.getElementById('shade-color-strip').style.border='1px solid #ddd';
+  else document.getElementById('shade-color-strip').style.border='none';
+  const msg=encodeURIComponent('Hello Pearl Paints!\n\nI have sent Rs. 30 token payment for the *'+name+'* shade ('+hex+').\n\nPlease confirm my order. 🎨');
+  document.getElementById('shade-wa-btn').href='https://wa.me/923275782680?text='+msg;
+  openModal('shade-detail-modal');
+}
+function closeBgShade(e){if(e.target===document.getElementById('shade-detail-modal'))closeModal('shade-detail-modal')}
+
+function openEasyPaisa(e){
+  e.preventDefault();
+  window.location.href='easypaisa://pay?account=03416641173&amount=30';
+  setTimeout(()=>{window.open('https://play.google.com/store/apps/details?id=pk.com.telenor.phoenix','_blank')},1400);
+}
+function openJazzCash(e){
+  e.preventDefault();
+  window.location.href='jazzcash://pay?msisdn=03416641173&amount=30';
+  setTimeout(()=>{window.open('https://play.google.com/store/apps/details?id=com.techlogix.mobilinkcustomer','_blank')},1400);
+}
+
+function openPackageModal(pkgName,icon,desc){
+  document.getElementById('pkg-title').innerHTML=pkgName+' <span>Package</span>';
+  document.getElementById('pkg-icon').textContent=icon;
+  document.getElementById('pkg-name').textContent=pkgName;
+  document.getElementById('pkg-desc').textContent=desc;
+  const msg=encodeURIComponent('Hello Pearl Paints! I want to book the '+pkgName+' package. Please provide a quote.');
+  document.getElementById('pkg-wa-btn').href='https://wa.me/923275782680?text='+msg;
+  openModal('modal-package');
+}
+function openPaymentModal(){openModal('modal-payment')}
+
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow=''}
+function closeBgModal(e,id){if(e.target===document.getElementById(id))closeModal(id)}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')['shade-detail-modal','modal-package','modal-payment'].forEach(closeModal);
+});
+
+renderShades('all');
+</script>
+</body>
+</html>
